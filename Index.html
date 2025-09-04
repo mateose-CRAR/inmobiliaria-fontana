@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inmobiliaria Fontana</title>
+    <meta
+      name="description"
+      content="Inmobiliaria Fontana · Hogares con estilo, confianza y seguridad. Compra, venta y alquiler de propiedades en tu ciudad."
+    />
+    <meta
+      name="keywords"
+      content="inmobiliaria, compra de casas, venta de departamentos, alquileres, asesoramiento inmobiliario"
+    />
+
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- SwiperJS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Iconos FontAwesome WhatsApp -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-white text-gray-900">
+    <!-- Navbar -->
+    <nav
+      class="fixed top-0 left-0 w-full z-50 bg-white bg-opacity-90 backdrop-blur-lg shadow-sm"
+    >
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center px-6 py-4"
+      >
+        <!-- Logo + menú desplegable -->
+        <div class="relative">
+          <button
+            id="menu-button"
+            class="text-xl font-semibold text-red-700 focus:outline-none"
+          >
+            🏡 Fontana
+          </button>
+          <ul
+            id="menu-items"
+            class="absolute left-0 mt-2 w-40 bg-white rounded-lg shadow-lg hidden flex-col"
+          >
+            <li>
+              <a href="#hero" class="block px-4 py-2 hover:bg-red-100"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a href="#propiedades" class="block px-4 py-2 hover:bg-red-100"
+                >Propiedades</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="block px-4 py-2 hover:bg-red-100"
+                >Servicios</a
+              >
+            </li>
+            <li>
+              <a href="#contacto" class="block px-4 py-2 hover:bg-red-100"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contacto a la derecha -->
+        <div
+          class="flex flex-col md:flex-row items-end md:items-center space-y-1 md:space-y-0 md:space-x-6 text-gray-700"
+        >
+          <span class="font-medium">📞 011 1234-5678</span>
+          <span class="font-medium">📍 Calle Falsa 123, Ciudad</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header
+      id="hero"
+      class="relative h-screen flex items-center justify-center bg-cover bg-center"
+      style="
+        background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1950&q=80');
+      "
+    >
+      <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      <div class="relative z-10 text-center text-white px-6" data-aos="fade-up">
+        <h1 class="text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg">
+          Inmobiliaria Fontana
+        </h1>
+        <p class="text-lg md:text-2xl mb-6">
+          Hogares con estilo, confianza y seguridad
+        </p>
+        <a
+          href="#propiedades"
+          class="px-6 py-3 bg-red-600 text-white rounded-full font-semibold shadow-lg hover:bg-red-700 transition"
+          >Ver propiedades</a
+        >
+      </div>
+    </header>
+
+    <!-- CTA -->
+    <section
+      class="py-16 bg-gradient-to-r from-red-600 to-red-800 text-center text-white"
+      data-aos="zoom-in"
+    >
+      <h2 class="text-3xl font-semibold mb-4">¿Buscás tu próximo hogar?</h2>
+      <p class="mb-6 text-gray-200">
+        Encontrá propiedades únicas con la confianza y respaldo de Fontana.
+      </p>
+      <a
+        href="#contacto"
+        class="px-6 py-3 bg-white text-red-700 rounded-full font-medium shadow hover:bg-gray-200 transition"
+        >Contactanos ahora</a
+      >
+    </section>
+
+    <!-- Quiénes somos -->
+    <section class="py-20 px-6 max-w-6xl mx-auto" data-aos="fade-up">
+      <h2 class="text-3xl font-semibold mb-6 text-center text-red-700">
+        Quiénes somos
+      </h2>
+      <p class="text-center max-w-3xl mx-auto text-gray-600">
+        Somos una inmobiliaria dedicada a ofrecer el mejor servicio, con enfoque
+        en confianza, transparencia y excelencia. Te ayudamos a encontrar el
+        hogar perfecto o la mejor inversión.
+      </p>
+    </section>
+
+    <!-- Propiedades -->
+    <section
+      id="propiedades"
+      class="py-20 bg-gradient-to-b from-gray-50 to-gray-100"
+    >
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold mb-8 text-red-600">
+          ¿Qué estás buscando?
+        </h2>
+        <div class="flex justify-center space-x-6 mb-12">
+          <button
+            onclick="filtrarPropiedades('alquiler')"
+            class="px-6 py-2 bg-red-600 text-white rounded-full hover:bg-red-700 transition"
+          >
+            Alquilar
+          </button>
+          <button
+            onclick="filtrarPropiedades('compra')"
+            class="px-6 py-2 bg-red-600 text-white rounded-full hover:bg-red-700 transition"
+          >
+            Comprar
+          </button>
+          <button
+            onclick="filtrarPropiedades('todos')"
+            class="px-6 py-2 bg-gray-300 text-gray-800 rounded-full hover:bg-gray-400 transition"
+          >
+            Ver Todos
+          </button>
+        </div>
+
+        <div
+          id="lista-propiedades"
+          class="grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
+          <div
+            class="propiedad card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition"
+            data-tipo="alquiler"
+          >
+            <img
+              src="https://picsum.photos/400/250?random=1"
+              alt="Depto 2 Amb"
+              class="w-full h-56 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Depto 2 Amb.</h3>
+              <p class="text-gray-600 mb-4">
+                Moderno y luminoso, cerca del subte.
+              </p>
+              <button
+                onclick="abrirModal(1)"
+                class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+              >
+                Ver más
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="propiedad card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition"
+            data-tipo="compra"
+          >
+            <img
+              src="https://picsum.photos/400/250?random=2"
+              alt="Casa Familiar"
+              class="w-full h-56 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Casa Familiar</h3>
+              <p class="text-gray-600 mb-4">
+                Amplio jardín y pileta en zona tranquila.
+              </p>
+              <button
+                onclick="abrirModal(2)"
+                class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+              >
+                Ver más
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="propiedad card bg-white rounded-2xl shadow-lg overflow-hidden transform hover:scale-105 transition"
+            data-tipo="alquiler"
+          >
+            <img
+              src="https://picsum.photos/400/250?random=3"
+              alt="Monoambiente"
+              class="w-full h-56 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Monoambiente</h3>
+              <p class="text-gray-600 mb-4">
+                Ideal para estudiantes, zona premium.
+              </p>
+              <button
+                onclick="abrirModal(3)"
+                class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition"
+              >
+                Ver más
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div
+      id="modalPropiedad"
+      class="fixed inset-0 bg-black bg-opacity-70 hidden flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-white rounded-2xl w-11/12 md:w-2/3 lg:w-1/2 p-6 relative shadow-2xl"
+      >
+        <button
+          onclick="cerrarModal()"
+          class="absolute top-4 right-4 text-gray-600 hover:text-red-600 text-2xl"
+        >
+          &times;
+        </button>
+        <div
+          id="carrusel"
+          class="relative w-full h-64 mb-6 overflow-hidden rounded-xl"
+        >
+          <div
+            id="carrusel-inner"
+            class="flex transition-transform duration-500"
+          ></div>
+          <button
+            onclick="moverCarrusel(-1)"
+            class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-2 py-1 rounded-full"
+          >
+            ‹
+          </button>
+          <button
+            onclick="moverCarrusel(1)"
+            class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-2 py-1 rounded-full"
+          >
+            ›
+          </button>
+        </div>
+
+        <h3 id="modal-titulo" class="text-2xl font-bold mb-2"></h3>
+        <p id="modal-descripcion" class="text-gray-600 mb-4"></p>
+
+        <div id="mapa-container" class="mb-4 rounded-xl overflow-hidden h-64">
+          <iframe
+            id="mapa-iframe"
+            class="w-full h-full"
+            src=""
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="flex justify-center">
+          <a
+            id="whatsapp-link"
+            target="_blank"
+            class="inline-flex items-center bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 transition"
+          >
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+              class="w-5 h-5 mr-2"
+            />Contactar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Servicios -->
+    <section
+      id="servicios"
+      class="py-20 px-6 max-w-6xl mx-auto text-center"
+      data-aos="fade-up"
+    >
+      <h2 class="text-3xl font-semibold mb-12 text-red-700">
+        Nuestros servicios
+      </h2>
+      <div class="grid gap-12 md:grid-cols-3">
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Compra y venta</h3>
+          <p class="text-gray-600">
+            Te acompañamos en cada paso para comprar o vender tu propiedad con
+            seguridad.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Alquileres</h3>
+          <p class="text-gray-600">
+            Ofrecemos una amplia gama de opciones de alquiler para cada
+            necesidad.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold mb-4">Asesoramiento</h3>
+          <p class="text-gray-600">
+            Brindamos orientación profesional para que tomes las mejores
+            decisiones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section
+      id="contacto"
+      class="py-20 bg-red-700 text-white px-6"
+      data-aos="fade-up"
+    >
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl font-semibold mb-6">Contacto</h2>
+        <p class="mb-8 text-red-100">
+          Dejanos tu consulta y nos pondremos en contacto contigo a la brevedad.
+        </p>
+        <form class="grid gap-6 md:grid-cols-2">
+          <input
+            type="text"
+            placeholder="Nombre"
+            class="p-3 rounded-lg text-black"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="p-3 rounded-lg text-black"
+          />
+          <textarea
+            placeholder="Mensaje"
+            class="md:col-span-2 p-3 rounded-lg text-black h-32"
+          ></textarea>
+          <button
+            type="submit"
+            class="md:col-span-2 px-6 py-3 bg-white text-red-700 rounded-full font-semibold hover:bg-gray-200 transition"
+          >
+            Enviar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-gray-100 text-gray-600 text-center text-sm">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 px-6">
+        <div>
+          <h3 class="font-semibold text-gray-800 mb-2">Inmobiliaria Fontana</h3>
+          <p class="text-gray-500">Confianza y estilo en cada propiedad.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 mb-2">Enlaces</h3>
+          <ul class="space-y-1">
+            <li><a href="#hero" class="hover:text-red-700">Inicio</a></li>
+            <li>
+              <a href="#propiedades" class="hover:text-red-700">Propiedades</a>
+            </li>
+            <li>
+              <a href="#servicios" class="hover:text-red-700">Servicios</a>
+            </li>
+            <li><a href="#contacto" class="hover:text-red-700">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 mb-2">Seguinos</h3>
+          <div class="flex justify-center md:justify-start space-x-4">
+            <a href="#" class="hover:text-red-700">🌐</a>
+            <a href="#" class="hover:text-red-700">📘</a>
+            <a href="#" class="hover:text-red-700">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6 text-gray-400">
+        © 2025 Inmobiliaria Fontana · Todos los derechos reservados
+      </div>
+    </footer>
+
+    <!-- WhatsApp flotante -->
+    <a
+      href="https://wa.me/5491123456789"
+      target="_blank"
+      class="whatsapp-float"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JS externos -->
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+    </script>
+  </body>
+</html>
